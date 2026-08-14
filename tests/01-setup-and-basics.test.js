@@ -13,7 +13,7 @@ describe('Unit 2: Setup and Basics', function () {
         // It will download the driver (e.g., chromedriver) if it's not present on the PATH.
         const browserName = process.env.BROWSER || 'chrome';
         console.log(`Setting up WebDriver for ${browserName}`);
-        
+
         driver = await new Builder().forBrowser(browserName).build();
     });
 
@@ -40,7 +40,7 @@ describe('Unit 2: Setup and Basics', function () {
 
     it('should navigate back and forward', async function () {
         await driver.get('https://example.com');
-        
+
         // Navigate to another page
         await driver.navigate().to('https://www.w3.org/');
         let currentUrl = await driver.getCurrentUrl();
@@ -55,7 +55,7 @@ describe('Unit 2: Setup and Basics', function () {
         await driver.navigate().forward();
         currentUrl = await driver.getCurrentUrl();
         expect(currentUrl).to.equal('https://www.w3.org/');
-        
+
         // Refresh the page
         await driver.navigate().refresh();
     });
