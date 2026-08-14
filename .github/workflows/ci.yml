@@ -1,0 +1,73 @@
+# workflow = pipeline
+name: Frontend UI CI
+# event listener
+on:
+# push event in main branch
+  push:
+    branches: [ "main" ]
+# create pull request event from main branch
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+# job name - (JOB 1)
+  build:
+# server where the pipeline will run (github's own server)
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x, 22.x]
+        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: 'npm'
+    - name: Build App
+      run: echo "npm run build -> Building App"
+
+# Job 2
+  test:
+# server where the pipeline will run (github's own server)
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x, 22.x]
+        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: 'npm'
+    - name: Test App
+      run: echo "npm test -> Testing App"
+
+# Job 3
+  deploy:
+# server where the pipeline will run (github's own server)
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x, 22.x]
+        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: 'npm'
+    - name: Deploy
+      run: echo "Deploying App"
+
+      
